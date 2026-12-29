@@ -76,6 +76,7 @@ let products=JSON.parse(localStorage.getItem('shopProducts')||'null')||[
 {name:'Sugar 1kg',buy:3,sell:5,sold:60,stock:90,expiry:'2027-12-01'},
 {name:'Tea 500g',buy:15,sell:22,sold:12,stock:75,expiry:'2027-09-01'}
 ];
+let saved=localStorage.getItem('shopProducts');if(saved)products=JSON.parse(saved);
 let summary='';
 function render(){
 let sales=0,profit=0,low=0,best=products[0];
