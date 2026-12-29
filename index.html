@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Business Profit Dashboard</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;padding:15px;color:#0f172a}
+.box{max-width:1000px;margin:auto}
+h1{text-align:center;margin:5px}
+.sub{text-align:center;color:#475569;margin-bottom:15px}
+.modes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.modes button{padding:12px 20px;border:0;border-radius:25px;background:#cbd5e1;font-weight:bold;cursor:pointer}
+.modes button.active{background:#16a34a;color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}
+.card{background:#fff;padding:18px;border-radius:14px;box-shadow:0 2px 8px #0002}
+.card small{color:#64748b}.card b{display:block;font-size:24px;margin-top:6px}
+.green{color:#16a34a}.red{color:#dc2626}.orange{color:#ea580c}
+.panel{background:#fff;padding:18px;border-radius:14px;box-shadow:0 2px 8px #0002;margin-bottom:15px}
+input{padding:11px;border:1px solid #cbd5e1;border-radius:8px;margin:5px;width:150px}
+button.add{background:#2563eb;color:#fff;border:0;padding:12px 20px;border-radius:8px;cursor:pointer}
+button.wa{background:#25d366;color:#fff;border:0;padding:13px 20px;border-radius:8px;cursor:pointer;width:100%;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left}
+.bar{height:22px;background:#16a34a;border-radius:5px;color:#fff;font-size:12px;padding:3px 6px;margin:6px 0;white-space:nowrap}
+.alert{background:#fef3c7;padding:10px;border-radius:8px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Smart Business Profit Dashboard</h1>
+<p class="sub">Supermarket | Restaurant | Company</p>
+<div class="modes">
+<button class="active">Supermarket</button>
+<button onclick="alert('Restaurant mode coming next')">Restaurant</button>
+<button onclick="alert('Company mode coming next')">Company</button>
+</div>
+
+<div class="cards">
+<div class="card"><small>Total Sales</small><b id="sales">0 AED</b></div>
+<div class="card"><small>Total Profit</small><b class="green" id="profit">0 AED</b></div>
+<div class="card"><small>Best Seller</small><b id="best">-</b></div>
+<div class="card"><small>Low Stock Items</small><b class="red" id="low">0</b></div>
+</div>
+
+<div class="panel">
+<h3>Add Product</h3>
+<input id="name" placeholder="Product name">
+<input id="buy" type="number" placeholder="Buy price">
+<input id="sell" type="number" placeholder="Sell price">
+<input id="sold" type="number" placeholder="Qty sold">
+<input id="stock" type="number" placeholder="Stock left">
+<input id="expiry" type="date">
+<button class="add" onclick="addProduct()">Add Product</button>
+</div>
+
+<div class="panel"><h3>Profit by Product</h3><div id="chart"></div></div>
+<div class="panel"><h3>Alerts</h3><div id="alerts"></div></div>
+
+<div class="panel">
+<h3>All Products</h3>
+<table><thead><tr><th>Product</th><th>Buy</th><th>Sell</th><th>Sold</th><th>Stock</th><th>Profit</th><th>Expiry</th></tr></thead>
+<tbody id="rows"></tbody></table>
+</div>
+
+<button class="wa" onclick="sendWA()">Send Summary to WhatsApp</button>
+<p style="text-align:center;color:#64748b">Made by MD Ismail Hossain, Al Ain, UAE</p>
+</div>
+
+<script>
+let products=JSON.parse(localStorage.getItem('shopProducts')||'null')||[
+{name:'Rice 5kg',buy:18,sell:25,sold:120,stock:35,expiry:'2027-06-01'},
+{name:'Cooking Oil 1.5L',buy:12,sell:17,sold:95,stock:8,expiry:'2027-02-15'},
+{name:'Milk 1L',buy:4,sell:6,sold:210,stock:22,expiry:'2027-01-05'},
+{name:'Eggs 30pcs',buy:14,sell:19,sold:80,stock:5,expiry:'2027-01-03'},
+{name:'Sugar 1kg',buy:3,sell:5,sold:60,stock:90,expiry:'2027-12-01'},
+{name:'Tea 500g',buy:15,sell:22,sold:12,stock:75,expiry:'2027-09-01'}
+];
+let summary='';
+function render(){
+let sales=0,profit=0,low=0,best=products[0];
+products.forEach(p=>{sales+=p.sell*p.sold;profit+=(p.sell-p.buy)*p.sold;if(p.stock<=10)low++;if(p.sold>best.sold)best=p});
+document.getElementById('sales').textContent=sales.toFixed(2)+' AED';
+document.getElementById('profit').textContent=profit.toFixed(2)+' AED';
+document.getElementById('best').textContent=best.name;
+document.getElementById('low').textContent=low;
+let max=Math.max(...products.map(p=>(p.sell-p.buy)*p.sold));
+document.getElementById('chart').innerHTML=products.map(p=>{
+let pr=(p.sell-p.buy)*p.sold;
+return '<div>'+p.name+'</div><div class="bar" style="width:'+Math.max(12,pr/max*100)+'%">'+pr.toFixed(0)+' AED</div>'}).join('');
+let today=new Date(),alerts='';
+products.forEach(p=>{
+if(p.stock<=10)alerts+='<div class="alert">Low stock: <b>'+p.name+'</b>, only '+p.stock+' left. Order now.</div>';
+let days=(new Date(p.expiry)-today)/86400000;
+if(days>=0&&days<=14)alerts+='<div class="alert">Expiry soon: <b>'+p.name+'</b> expires in '+Math.ceil(days)+' days.</div>';
+if(p.sold<20&&p.stock>50)alerts+='<div class="alert">Dead stock: <b>'+p.name+'</b>, sold only '+p.sold+', stock '+p.stock+'. Money is stuck here.</div>';
+});
+document.getElementById('alerts').innerHTML=alerts||'No alert. Everything looks good.';
+document.getElementById('rows').innerHTML=products.map(p=>'<tr><td><b>'+p.name+'</b></td><td>'+p.buy+'</td><td>'+p.sell+'</td><td>'+p.sold+'</td><td>'+p.stock+'</td><td class="green"><b>'+((p.sell-p.buy)*p.sold).toFixed(2)+' AED</b></td><td>'+p.expiry+'</td></tr>').join('');
+summary='Smart Business Dashboard Summary\nTotal Sales: '+sales.toFixed(2)+' AED\nTotal Profit: '+profit.toFixed(2)+' AED\nBest Seller: '+best.name+'\nLow Stock Items: '+low;
+localStorage.setItem('shopProducts',JSON.stringify(products));
+}
+function addProduct(){
+let p={name:document.getElementById('name').value,buy:+document.getElementById('buy').value,sell:+document.getElementById('sell').value,sold:+document.getElementById('sold').value,stock:+document.getElementById('stock').value,expiry:document.getElementById('expiry').value};
+if(!p.name){alert('Enter product name');return}
+products.push(p);render();alert('Product added');
+}
+function sendWA(){window.open('https://wa.me/?text='+encodeURIComponent(summary),'_blank')}
+render();
+</script>
+</body>
+</html>
