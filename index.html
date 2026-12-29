@@ -60,6 +60,7 @@ th,td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left}
 <div class="panel">
 <h3>All Products</h3>
 <button onclick="sortProfit()">Sort by Profit</button>
+<button onclick="downloadCSV()">Download CSV</button>
 <table><thead><tr><th>Product</th><th>Buy</th><th>Sell</th><th>Sold</th><th>Stock</th><th>Profit</th><th>Expiry</th></tr></thead>
 <tbody id="rows"></tbody></table>
 </div>
@@ -112,6 +113,7 @@ function sendWA(){window.open('https://wa.me/?text='+encodeURIComponent(summary)
 function del(i){if(confirm('Delete this product?')){products.splice(i,1);render()}}
 function edit(i){let p=products[i];let s=prompt('Sell price',p.sell);if(s===null)return;let q=prompt('Quantity sold',p.sold);if(q===null)return;p.sell=+s;p.sold=+q;render()}
 function sortProfit(){products.sort((a,b)=>(b.sell-b.buy)*b.sold-(a.sell-a.buy)*a.sold);render()}
+function downloadCSV(){let c='Product,Buy,Sell,Sold,Profit\n';products.forEach(p=>{c+=p.name+','+p.buy+','+p.sell+','+p.sold+','+((p.sell-p.buy)*p.sold)+'\n'});let a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(c);a.download='products.csv';a.click()}
 let s=document.createElement('input');s.placeholder='Search product...';s.oninput=()=>document.querySelectorAll('#rows tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(s.value.toLowerCase())?'':'none');document.getElementById('rows').closest('table').before(s);
 document.getElementById('rows').closest('table').before(s);
  render();
