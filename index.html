@@ -109,7 +109,8 @@ products.push(p);render();alert('Product added');
 }
 function sendWA(){window.open('https://wa.me/?text='+encodeURIComponent(summary),'_blank')}
 function del(i){if(confirm('Delete this product?')){products.splice(i,1);render()}}
-let s=document.createElement('input');s.placeholder='Search product...';s.oniput=()=document.querySelectorAII('#rows tr').forEach(r=>.style.display=r.innerText.toLowerCase().includes(s.value.toLowerCase())?'':none');document.getElementById('rows').closest('table').before(s);
+let s=document.createElement('input');s.placeholder='Search product...';s.oniput=()=>document.querySelectorAII('#rows tr').forEach(r=>.style.display=r.innerText.toLowerCase().includes(s.value.toLowerCase())?'':none');document.getElementById('rows').closest('table').before(s);
+document.getElementById('rows').closest('table').before(s);
   render();
 </script>
 </body>
