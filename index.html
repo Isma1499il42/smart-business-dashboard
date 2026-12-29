@@ -99,7 +99,7 @@ if(p.sold<20&&p.stock>50)alerts+='<div class="alert">Dead stock: <b>'+p.name+'</
 document.getElementById('alerts').innerHTML=alerts||'No alert. Everything looks good.';
 document.getElementById('rows').innerHTML=products.map(p=>'<tr><td><b>'+p.name+'</b></td><td>'+p.buy+'</td><td>'+p.sell+'</td><td>'+p.sold+'</td><td>'+p.stock+'</td><td class="green"><b>'+((p.sell-p.buy)*p.sold).toFixed(2)+' AED</b></td><td>'+p.expiry+'</td></tr>').join('');
 summary='Smart Business Dashboard Summary\nTotal Sales: '+sales.toFixed(2)+' AED\nTotal Profit: '+profit.toFixed(2)+' AED\nBest Seller: '+best.name+'\nLow Stock Items: '+low;
-document.querySelectorAll('#rows tr').forEach((r,i)=>{let td=document.createElement('td');td.innerHTML='<button onclick="del('+i+')">Delete</button>';r.appendChild(td)});
+document.querySelectorAll('#rows tr').forEach((r,i)=>{let td=document.createElement('td');td.innerHTML='<button onclick="edit('+i+')">Edit</button> <button onclick="del('+i+')">Delete</button>';r.appendChild(td)});
 localStorage.setItem('shopProducts',JSON.stringify(products));
 }
 function addProduct(){
@@ -109,6 +109,7 @@ products.push(p);render();alert('Product added');
 }
 function sendWA(){window.open('https://wa.me/?text='+encodeURIComponent(summary),'_blank')}
 function del(i){if(confirm('Delete this product?')){products.splice(i,1);render()}}
+ function edit(i){let p=products[i];let s=prompt('Sell price',p.sell);if(s===null)return;let q=prompt('Quantity sold',p.sold);if(q===null)return;p.sell=+s;p.sold=+q;render()}
 let s=document.createElement('input');s.placeholder='Search product...';s.oninput=()=>document.querySelectorAll('#rows tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(s.value.toLowerCase())?'':'none');document.getElementById('rows').closest('table').before(s);
 document.getElementById('rows').closest('table').before(s);
  render();
