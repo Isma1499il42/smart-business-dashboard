@@ -36,8 +36,8 @@ table{width:100%;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0
 <p class="sub">Supermarket | Restaurant | Company</p>
 <div class="modes">
 <button class="active">Supermarket</button>
-<button onclick="alert('Restaurant mode coming next')">Restaurant</button>
-<button onclick="alert('Company mode coming next')">Company</button>
+<button onclick="alert('Enter name and amount')">Restaurant</button>
+<button onclick="alert('Enter name and amount')">Company</button>
 </div>
 
 <div class="cards">
@@ -58,7 +58,7 @@ table{width:100%;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0
 <button class="add" onclick="addProduct()">Add Product</button>
 </div>
 
-<div class="panel"><h3>Expenses (Khoroch)</h3><input id="expName" placeholder="Expense name (Rent, Delivery)"><input id="expAmt" type="number" placeholder="Amount AED"><button class="add" onclick="addExp()">Add Expense</button><div id="expList"></div><h3>Total Expense: <span id="expTotal">0</span> AED</h3><h3>Net Profit: <span id="netProfit">0</span> AED</h3></div><script>let exps=JSON.parse(localStorage.getItem('expenses')||'[]');function showExp(){let t=0,h='';exps.forEach((e,i)=>{t+=+e.amt;h+='<p>'+e.name+' - '+e.amt+' AED <button onclick="delExp('+i+')">Delete</button></p>'});document.getElementById('expList').innerHTML=h;document.getElementById('expTotal').textContent=t;let p=parseFloat(document.getElementById('profit').textContent.replace(/[^0-9.-]/g,''))||0;document.getElementById('netProfit').textContent=(p-t).toFixed(2)}function addExp(){let n=document.getElementById('expName').value,a=+document.getElementById('expAmt').value;if(!n||!a)return alert('Name and amount dao');exps.push({name:n,amt:a});localStorage.setItem('expenses',JSON.stringify(exps));document.getElementById('expName').value='';document.getElementById('expAmt').value='';showExp()}function delExp(i){exps.splice(i,1);localStorage.setItem('expenses',JSON.stringify(exps));showExp()}setInterval(showExp,1000);showExp();</script><div class="panel"><h3>Profit by Product</h3><div id="chart"></div></div>
+<div class="panel"><h3>Expenses (Khoroch)</h3><input id="expName" placeholder="Expense name (Rent, Delivery)"><input id="expAmt" type="number" placeholder="Amount AED"><button class="add" onclick="addExp()">Add Expense</button><div id="expList"></div><h3>Total Expense: <span id="expTotal">0</span> AED</h3><h3>Net Profit: <span id="netProfit">0</span> AED</h3></div><script>let exps=JSON.parse(localStorage.getItem('expenses')||'[]');function showExp(){let t=0,h='';exps.forEach((e,i)=>{t+=+e.amt;h+='<p>'+e.name+' - '+e.amt+' AED <button onclick="delExp('+i+')">Delete</button></p>'});document.getElementById('expList').innerHTML=h;document.getElementById('expTotal').textContent=t;let p=parseFloat(document.getElementById('profit').textContent.replace(/[^0-9.-]/g,''))||0;document.getElementById('netProfit').textContent=(p-t).toFixed(2)}function addExp(){let n=document.getElementById('expName').value,a=+document.getElementById('expAmt').value;if(!n||!a)return alert('Enter name and amount');exps.push({name:n,amt:a});localStorage.setItem('expenses',JSON.stringify(exps));document.getElementById('expName').value='';document.getElementById('expAmt').value='';showExp()}function delExp(i){exps.splice(i,1);localStorage.setItem('expenses',JSON.stringify(exps));showExp()}setInterval(showExp,1000);showExp();</script><div class="panel"><h3>Profit by Product</h3><div id="chart"></div></div>
 <div class="panel"><h3>Alerts</h3><div id="alerts"></div></div>
 
 <div class="panel">
@@ -111,8 +111,8 @@ localStorage.setItem('shopProducts',JSON.stringify(products));
 }
 function addProduct(){
 let p={name:document.getElementById('name').value,buy:+document.getElementById('buy').value,sell:+document.getElementById('sell').value,sold:+document.getElementById('sold').value,stock:+document.getElementById('stock').value,expiry:document.getElementById('expiry').value};
-if(!p.name){alert('Enter product name');return}
-products.push(p);render();alert('Product added');
+if(!p.name){alert('Enter name and amount');return}
+products.push(p);render();alert('Enter name and amount');
 }
 function sendWA(){window.open('https://wa.me/?text='+encodeURIComponent(summary),'_blank')}
 function del(i){if(confirm('Delete this product?')){products.splice(i,1);render()}}
@@ -131,7 +131,7 @@ let xb=document.createElement('button');xb.textContent='Excel Download';xb.oncli
 let dues=JSON.parse(localStorage.getItem('dues')||'[]');
 let sec=document.createElement('div');
 sec.style.cssText='max-width:1000px;margin:20px auto;padding:20px;background:#16213e;border-radius:12px;color:white;font-family:Arial';
-sec.innerHTML='<h2>Due List</h2><p id="dueTotal"></p><input id="dName" placeholder="নাম"> <input id="dMobile" placeholder="Mobile Number"> <input id="dAmount" type="number" placeholder="Due Amount (AED)"> <button onclick="addDue()">Add Due</button><table border="1" style="width:100%;margin-top:15px;border-collapse:collapse"><thead><tr><th>নাম</th><th>Mobile</th><th>Amount</th><th>Date</th><th>Action</th></tr></thead><tbody id="dueRows"></tbody></table>';
+sec.innerHTML='<h2>Due List</h2><p id="dueTotal"></p><input id="dName"  placeholder="Name"> <input id="dMobile" placeholder="Mobile Number"> <input id="dAmount" type="number" placeholder="Due Amount (AED)"> <button onclick="addDue()">Add Due</button><table border="1" style="width:100%;margin-top:15px;border-collapse:collapse"><thead><tr><th>Name</th><th>Mobile</th><th>Amount</th><th>Date</th><th>Action</th></tr></thead><tbody id="dueRows"></tbody></table>';
 document.body.appendChild(sec);
 function renderDue(){
 let total=0,html='';
@@ -142,12 +142,12 @@ localStorage.setItem('dues',JSON.stringify(dues));
 }
 function addDue(){
 let n=document.getElementById('dName').value,m=document.getElementById('dMobile').value,a=+document.getElementById('dAmount').value;
-if(!n||!a){alert(' Nameআর Amount লিখো');return}
+if(!n||!a){alert('Enter name and amount');return}
 dues.push({name:n,mobile:m,amount:a,date:new Date().toLocaleDateString()});
 document.getElementById('dName').value='';document.getElementById('dMobile').value='';document.getElementById('dAmount').value='';
 renderDue();
 }
-function paidDue(i){if(confirm('Amount শোধ হয়েছে?')){dues.splice(i,1);renderDue()}}
+function paidDue(i){if(confirm('Amount Name Name?')){dues.splice(i,1);renderDue()}}
 renderDue();
 </script>
 </body>
