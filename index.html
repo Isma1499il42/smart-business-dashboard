@@ -131,13 +131,13 @@ let xb=document.createElement('button');xb.textContent='Excel Download';xb.oncli
 let dues=JSON.parse(localStorage.getItem('dues')||'[]');
 let sec=document.createElement('div');
 sec.style.cssText='max-width:1000px;margin:20px auto;padding:20px;background:#16213e;border-radius:12px;color:white;font-family:Arial';
-sec.innerHTML='<h2>Due List (Due) List</h2><p id="dueTotal"></p><input id="dName" placeholder="নাম"> <input id="dMobile" placeholder="Mobile নম্বর"> <input id="dAmount" type="number" placeholder="Due List Amount (AED)"> <button onclick="addDue()">Add Due</button><table border="1" style="width:100%;margin-top:15px;border-collapse:collapse"><thead><tr><th>নাম</th><th>Mobile</th><th>Amount</th><th>তারিখ</th><th>Action</th></tr></thead><tbody id="dueRows"></tbody></table>';
+sec.innerHTML='<h2>Due List</h2><p id="dueTotal"></p><input id="dName" placeholder="নাম"> <input id="dMobile" placeholder="Mobile নম্বর"> <input id="dAmount" type="number" placeholder="Due Amount (AED)"> <button onclick="addDue()">Add Due</button><table border="1" style="width:100%;margin-top:15px;border-collapse:collapse"><thead><tr><th>নাম</th><th>Mobile</th><th>Amount</th><th>তারিখ</th><th>Action</th></tr></thead><tbody id="dueRows"></tbody></table>';
 document.body.appendChild(sec);
 function renderDue(){
 let total=0,html='';
 dues.forEach(function(d,i){total+=+d.amount;html+='<tr><td>'+d.name+'</td><td>'+d.mobile+'</td><td>'+d.amount+' AED</td><td>'+d.date+'</td><td><button onclick="paidDue('+i+')">Paid</button></td></tr>'});
 document.getElementById('dueRows').innerHTML=html;
-document.getElementById('dueTotal').textContent='মোট Due List: '+total+' AED';
+document.getElementById('dueTotal').textContent='Total Due: '+total+' AED';
 localStorage.setItem('dues',JSON.stringify(dues));
 }
 function addDue(){
