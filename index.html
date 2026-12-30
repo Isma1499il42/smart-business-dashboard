@@ -125,7 +125,7 @@ let s=document.createElement('input');s.placeholder='Search product...';s.oninpu
 document.getElementById('rows').closest('table').before(s);let dtf=document.createElement('input');dtf.type='date';dtf.onchange=()=>{window.df=dtf.value;renderHistory()};s.after(dtf);
  render();
 function downloadExcel(){let h='<table border="1"><tr><th>Product</th><th>Buy</th><th>Sell</th><th>Sold</th><th>Stock</th><th>Profit</th></tr>';products.forEach(p=>{h+='<tr><td>'+p.name+'</td><td>'+p.buy+'</td><td>'+p.sell+'</td><td>'+p.sold+'</td><td>'+p.stock+'</td><td>'+((p.sell-p.buy)*p.sold)+'</td></tr>'});h+='</table>';let b=new Blob(['\ufeff'+h],{type:'application/vnd.ms-excel'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='business-report.xls';a.click()}
-let xb=document.createElement('button');xb.textContent='Excel Download';xb.onclick=downloadExcel;xb.style.cssText='display:block;margin:15px auto;padding:12px 20px;background:#217346;color:#fff;border:0;border-radius:8px;font-size:16px;cursor:pointer';document.querySelector('h1').after(xb);
+let xb=document.createElement('button');xb.textContent='Excel Download';xb.onclick=downloadCSV;xb.style.cssText='display:block;margin:15px auto;padding:12px 20px;background:#217346;color:#fff;border:0;border-radius:8px;font-size:16px;cursor:pointer';document.querySelector('h1').after(xb);
 </script>
 </body>
 </html>
