@@ -181,6 +181,15 @@ let _s=document.createElement('style');_s.textContent='td{color:#111 !important}
 document.querySelectorAll('button').forEach(b=>{if(['Restaurant','Company'].includes(b.textContent.trim()))b.style.display='none'})
 document.querySelectorAll('*').forEach(e=>{if(e.textContent.trim()=='Supermarket | Restaurant | Company')e.style.display='none'})
 let _b=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()=='Supermarket');if(_b){_b.textContent=(localStorage.getItem('shopName')||'Supermarket')+' ✏️';_b.onclick=()=>{let n=prompt('Shop name:',localStorage.getItem('shopName')||'');if(n){localStorage.setItem('shopName',n);_b.textContent=n+' ✏️'}}}
+let _ap=[...document.querySelectorAll('h3')].find(e=>e.textContent.includes('All Products'));
+let _tbl=document.querySelector('table');
+let _dh=[...document.querySelectorAll('h3')].find(e=>e.textContent.includes('Daily History')).closest('.panel');
+let _new=document.createElement('div');_new.className='panel';_new.id='productPanel';
+let _add=[...document.querySelectorAll('h3')].find(e=>e.textContent.includes('Add Product')).closest('.panel');
+_add.after(_new);
+let _n=_ap;while(_n&&!(_n.classList&&_n.classList.contains('panel'))){let _next=_n.nextElementSibling;_new.appendChild(_n);_n=_next}
+_new.appendChild(_tbl);
+document.querySelector('.box').appendChild(_dh);
 </script>
 </body>
 </html>
