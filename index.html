@@ -170,6 +170,7 @@ let psec=document.createElement('div');psec.style.cssText=ssec.style.cssText;pse
 function renderStock(){let html='';stock.forEach(function(p,i){html+='<tr><td>'+p.name+'</td><td>'+p.qty+'</td><td><button onclick="delStock('+i+')">Delete</button></td></tr>'});document.getElementById('pRows').innerHTML=html||'<tr><td colspan="3">No stock</td></tr>';localStorage.setItem('productStock',JSON.stringify(stock))}
 function addStock(){let n=document.getElementById('pName').value.trim(),q=+document.getElementById('pQty').value;if(!n||!q){alert('Enter product and qty');return}let f=stock.find(function(p){return p.name.toLowerCase()==n.toLowerCase()});if(f){f.qty+=q}else{stock.push({name:n,qty:q})}document.getElementById('pName').value='';document.getElementById('pQty').value='';renderStock()}
 function delStock(i){stock.splice(i,1);renderStock()}
+let _as=addSale;addSale=function(){let b=sales.length;_as();if(sales.length>b){let s=sales[sales.length-1],f=stock.find(function(p){return p.name.toLowerCase()==s.name.toLowerCase()});if(f){f.qty-=+s.qty;renderStock()}}};
 renderStock();
 </script>
 </body>
