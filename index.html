@@ -86,6 +86,7 @@ let products=JSON.parse(localStorage.getItem('shopProducts')||'null')||[
 let saved=localStorage.getItem('shopProducts');if(saved)products=JSON.parse(saved);
 let summary='';
 function render(){
+localStorage.setItem('shopProducts',JSON.stringify(products));
 let sales=0,profit=0,low=0,best=products[0];
 products.forEach(p=>{sales+=p.sell*p.sold;profit+=(p.sell-p.buy)*p.sold;if(p.stock<=10)low++;if(p.sold>best.sold)best=p});
 document.getElementById('sales').textContent=sales.toFixed(2)+' AED';
