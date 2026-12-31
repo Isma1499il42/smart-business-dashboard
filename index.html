@@ -172,6 +172,7 @@ function addStock(){let n=document.getElementById('pName').value.trim(),q=+docum
 function delStock(i){stock.splice(i,1);renderStock()}
 let _as=addSale;addSale=function(){let b=sales.length;_as();if(sales.length>b){let s=sales[sales.length-1],f=stock.find(function(p){return p.name.toLowerCase()==s.name.toLowerCase()});if(f){f.qty-=+s.qty;renderStock()}}};
 renderStock();
+let _ds=delSale;delSale=function(i){let s=sales[i],b=sales.length;_ds(i);if(s&&sales.length<b){let f=stock.find(function(p){return p.name.toLowerCase()==s.name.toLowerCase()});if(f){f.qty+=+s.qty;renderStock()}}};
 </script>
 </body>
 </html>
