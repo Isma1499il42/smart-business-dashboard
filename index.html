@@ -179,6 +179,7 @@ delSale=function(i){let s=sales[i];if(s&&s.linked){let p=products.find(function(
 let _charts=document.querySelectorAll('[id="chart"]');if(_charts.length>1){_charts[1].style.display='none';_charts[1].previousElementSibling.style.display='none'}
 let _s=document.createElement('style');_s.textContent='td{color:#111 !important}';document.head.appendChild(_s)
 document.querySelectorAll('button').forEach(b=>{if(['Restaurant','Company'].includes(b.textContent.trim()))b.style.display='none'})
+document.querySelectorAll('*').forEach(e=>{if(e.textContent.trim()=='Supermarket | Restaurant | Company')e.style.display='none'})
 </script>
 </body>
 </html>
