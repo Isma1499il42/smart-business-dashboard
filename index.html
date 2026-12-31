@@ -180,6 +180,7 @@ let _charts=document.querySelectorAll('[id="chart"]');if(_charts.length>1){_char
 let _s=document.createElement('style');_s.textContent='td{color:#111 !important}';document.head.appendChild(_s)
 document.querySelectorAll('button').forEach(b=>{if(['Restaurant','Company'].includes(b.textContent.trim()))b.style.display='none'})
 document.querySelectorAll('*').forEach(e=>{if(e.textContent.trim()=='Supermarket | Restaurant | Company')e.style.display='none'})
+let _b=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()=='Supermarket');if(_b){_b.textContent=(localStorage.getItem('shopName')||'Supermarket')+' ✏️';_b.onclick=()=>{let n=prompt('Shop name:',localStorage.getItem('shopName')||'');if(n){localStorage.setItem('shopName',n);_b.textContent=n+' ✏️'}}}
 </script>
 </body>
 </html>
