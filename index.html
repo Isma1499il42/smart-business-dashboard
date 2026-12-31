@@ -190,6 +190,19 @@ _add.after(_new);
 let _n=_ap;while(_n&&!(_n.classList&&_n.classList.contains('panel'))){let _next=_n.nextElementSibling;_new.appendChild(_n);_n=_next}
 _new.appendChild(_tbl);
 document.querySelector('.box').appendChild(_dh);
+let _panelOf=t=>{let h=[...document.querySelectorAll('h2,h3')].find(e=>e.textContent.toLowerCase().includes(t.toLowerCase()));return h?(h.closest('.panel')||h.parentElement):null};
+let _main=[_panelOf('Add Product'),document.getElementById('productPanel'),document.getElementById('low').closest('.card')];
+let _best=[...document.querySelectorAll('.card')].find(c=>c.textContent.includes('Best Seller'));if(_best)_best.style.display='none';
+let _items=[['Total Sales',document.getElementById('sales').closest('.card')],['Total Profit',document.getElementById('profit').closest('.card')],['Expenses',_panelOf('Expenses')],['Profit by Product',_panelOf('Profit Charts')],['Alerts',_panelOf('Alerts')],['Daily History',_panelOf('Daily History')],['Due List',_panelOf('Due List')],['Customer History',_panelOf('Customer History')],['Daily Sales',_panelOf('Daily Sales')],['Monthly Sales Report',_panelOf('Monthly Report')]];
+let _show=el=>{_items.forEach(([,b])=>{if(b)b.style.display='none'});_main.forEach(b=>{if(b)b.style.display=el?'none':''});if(el)el.style.display='';window.scrollTo(0,0)};
+_show(null);
+let _btn=document.createElement('button');_btn.textContent='⋮';_btn.style.cssText='position:fixed;top:10px;right:10px;z-index:9999;font-size:26px;padding:0 14px;border-radius:8px;cursor:pointer;background:#fff;border:1px solid #ccc';
+let _menu=document.createElement('div');_menu.style.cssText='position:fixed;top:55px;right:10px;z-index:9999;background:#fff;border:1px solid #ccc;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.2);display:none;min-width:220px;overflow:hidden';
+let _addItem=(name,fn)=>{let d=document.createElement('div');d.textContent=name;d.style.cssText='padding:12px 16px;cursor:pointer;border-bottom:1px solid #eee;color:#111;font-size:16px';d.onclick=()=>{fn();_menu.style.display='none'};_menu.appendChild(d)};
+_addItem('🏠 Home',()=>_show(null));
+_items.forEach(([name,el])=>_addItem(name,()=>_show(el)));
+_btn.onclick=()=>_menu.style.display=_menu.style.display=='none'?'block':'none';
+document.body.appendChild(_btn);document.body.appendChild(_menu);
 </script>
 </body>
 </html>
