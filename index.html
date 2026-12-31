@@ -176,6 +176,7 @@ let _ds=delSale;delSale=function(i){let s=sales[i],b=sales.length;_ds(i);if(s&&s
 psec.style.display='none';
 addSale=function(){let d=document.getElementById('sDate').value,n=document.getElementById('sName').value.trim(),q=+document.getElementById('sQty').value;if(!d||!n||!q){alert('Fill date, product and quantity');return}let p=products.find(function(x){return x.name.toLowerCase()==n.toLowerCase()});if(!p){alert('This product is not in the product list above. Add it first.');return}if(q>p.stock){alert('Not enough stock. Only '+p.stock+' left.');return}sales.push({date:d,name:p.name,qty:q,amount:p.sell*q,linked:1});p.stock-=q;p.sold+=q;document.getElementById('sName').value='';document.getElementById('sQty').value='';document.getElementById('sAmount').value='';render();renderSale()};
 delSale=function(i){let s=sales[i];if(s&&s.linked){let p=products.find(function(x){return x.name.toLowerCase()==s.name.toLowerCase()});if(p){p.stock+=+s.qty;p.sold-=+s.qty;render()}}sales.splice(i,1);renderSale()};
+let _charts=document.querySelectorAll('[id="chart"]');if(_charts.length>1){_charts[1].style.display='none';_charts[1].previousElementSibling.style.display='none'}
 </script>
 </body>
 </html>
