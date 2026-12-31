@@ -161,10 +161,16 @@ function renderSale(){let total=0,today=0,html='',td=new Date().toISOString().sl
 function addSale(){let d=document.getElementById('sDate').value,n=document.getElementById('sName').value,q=+document.getElementById('sQty').value,a=+document.getElementById('sAmount').value;if(!d||!n||!q||!a){alert('Fill all boxes');return}sales.push({date:d,name:n,qty:q,amount:a});document.getElementById('sName').value='';document.getElementById('sQty').value='';document.getElementById('sAmount').value='';renderSale()}
 function delSale(i){sales.splice(i,1);renderSale()}
 renderSale();
-let msec=document.createElement('div');msec.style.cssText=ssec.style.cssText;msec.innerHTML='<h2>Monthly Sales Report</h2><input id="mMonth" type="month" onchange="renderMonthly()"><p id="mTotal"></p><table><thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Amount</th></tr></thead><tbody id="mRows"></tbody></table>';document.body.appendChild(msec);
+let msec=document.createElement('div');msec.style.cssText=ssec.style.cssText;msec.innerHTML='<h2>Monthly Sales Report</h2><input id="mMonth" type="month" onchange="renderMonthly()"><p id="mTotal"></p><table><thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Amount</th></tr></thead><tbody id="mRows" style="color:#000"></tbody></table>';document.body.appendChild(msec);
 document.getElementById('mMonth').value=new Date().toISOString().slice(0,7);
 function renderMonthly(){let m=document.getElementById('mMonth').value,total=0,html='';sales.forEach(function(s){if(s.date&&s.date.slice(0,7)==m){total+=+s.amount;html+='<tr><td>'+s.date+'</td><td>'+s.name+'</td><td>'+s.qty+'</td><td>'+s.amount+' AED</td></tr>'}});document.getElementById('mRows').innerHTML=html||'<tr><td colspan="4">No sales</td></tr>';document.getElementById('mTotal').textContent='Total: '+total+' AED'}
 let _rs=renderSale;renderSale=function(){_rs();renderMonthly()};renderMonthly();
+let stock=JSON.parse(localStorage.getItem('productStock')||'[]');
+let psec=document.createElement('div');psec.style.cssText=ssec.style.cssText;psec.innerHTML='<h2>Product Stock</h2><input id="pName" placeholder="Product name"> <input id="pQty" type="number" placeholder="Qty"> <button onclick="addStock()">Add Stock</button><table><thead><tr><th>Product</th><th>Qty</th><th>Action</th></tr></thead><tbody id="pRows" style="color:#000"></tbody></table>';document.body.appendChild(psec);
+function renderStock(){let html='';stock.forEach(function(p,i){html+='<tr><td>'+p.name+'</td><td>'+p.qty+'</td><td><button onclick="delStock('+i+')">Delete</button></td></tr>'});document.getElementById('pRows').innerHTML=html||'<tr><td colspan="3">No stock</td></tr>';localStorage.setItem('productStock',JSON.stringify(stock))}
+function addStock(){let n=document.getElementById('pName').value.trim(),q=+document.getElementById('pQty').value;if(!n||!q){alert('Enter product and qty');return}let f=stock.find(function(p){return p.name.toLowerCase()==n.toLowerCase()});if(f){f.qty+=q}else{stock.push({name:n,qty:q})}document.getElementById('pName').value='';document.getElementById('pQty').value='';renderStock()}
+function delStock(i){stock.splice(i,1);renderStock()}
+renderStock();
 </script>
 </body>
 </html>
