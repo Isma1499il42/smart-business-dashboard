@@ -117,7 +117,7 @@ products.push(p);render();
 }
 function sendWA(){window.open('https://wa.me/?text='+encodeURIComponent(summary),'_blank')}
 function del(i){if(confirm('Delete this product?')){products.splice(i,1);render()}}
-function edit(i){let p=products[i];let s=prompt('Sell price',p.sell);if(s===null)return;let q=prompt('Quantity sold',p.sold);if(q===null)return;p.sell=+s;p.sold=+q;render()}
+function edit(i){let p=products[i];let b=prompt('Buy price',p.buy);if(b===null)return;let s=prompt('Sell price',p.sell);if(s===null)return;let q=prompt('Quantity sold',p.sold);if(q===null)return;let st=prompt('Stock left',p.stock);if(st===null)return;let e=prompt('Expiry date (YYYY-MM-DD)',p.expiry);if(e===null)return;p.buy=+b;p.sell=+s;p.sold=+q;p.stock=+st;p.expiry=e;render()}
 function sortProfit(){products.sort((a,b)=>(b.sell-b.buy)*b.sold-(a.sell-a.buy)*a.sold);render()}
 function downloadCSV(){let c='Product,Buy,Sell,Sold,Profit\n';products.forEach(p=>{c+=p.name+','+p.buy+','+p.sell+','+p.sold+','+((p.sell-p.buy)*p.sold)+'\n'});let a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(c);a.download='products.csv';a.click()}
 function saveDay(){let h=JSON.parse(localStorage.getItem('dailyHistory')||'[]');let d=new Date().toLocaleDateString('en-CA');let t=products.reduce((s,p)=>s+(p.sell-p.buy)*p.sold,0);h=h.filter(x=>x.date!=d);h.push({date:d,profit:t});localStorage.setItem('dailyHistory',JSON.stringify(h));renderHistory();alert('Saved for '+d)}
