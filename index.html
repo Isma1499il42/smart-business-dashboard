@@ -112,7 +112,7 @@ document.querySelectorAll('#rows tr').forEach((r,i)=>{let td=document.createElem
 function addProduct(){
 let p={name:document.getElementById('name').value,buy:+document.getElementById('buy').value,sell:+document.getElementById('sell').value,sold:+document.getElementById('sold').value,stock:+document.getElementById('stock').value,expiry:document.getElementById('expiry').value};
 if(!p.name){alert('Enter name and amount');return}
-products.push(p);render();alert('Enter name and amount');
+products.push(p);render();
 }
 function sendWA(){window.open('https://wa.me/?text='+encodeURIComponent(summary),'_blank')}
 function del(i){if(confirm('Delete this product?')){products.splice(i,1);render()}}
