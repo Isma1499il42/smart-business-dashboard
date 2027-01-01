@@ -224,7 +224,7 @@ function sbPush(){
       let val;try{val=JSON.parse(v)}catch(e){val=v}
       fetch(SB_URL+'/rest/v1/app_data?on_conflict=key',{
         method:'POST',
-        headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},
+        headers:{'apikey':SB_KEY,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},
         body:JSON.stringify({key:k,value:val,updated_at:new Date().toISOString()})
       }).catch(()=>{});
     });
@@ -235,7 +235,7 @@ localStorage.setItem=function(k,v){_set(k,v);if(SB_KEYS.includes(k))sbPush();};
   if(sessionStorage.getItem('sb_loaded'))return;
   try{
     let r=await fetch(SB_URL+'/rest/v1/app_data?select=key,value',{
-      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}
+      headers:{'apikey':SB_KEY}
     });
     let rows=await r.json();
     sessionStorage.setItem('sb_loaded','1');
