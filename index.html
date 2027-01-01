@@ -264,15 +264,12 @@ function render(){
  }
 }
 async function login(){
- let email=prompt('তোমার email দাও');if(!email)return;
- let r=await fetch(SB_URL+'/auth/v1/otp',{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,create_user:true})});
- if(!r.ok){alert('OTP পাঠানো যায়নি: '+await r.text());return}
- let code=prompt(email+' এ OTP code গেছে, code টা দাও');if(!code)return;
- let r2=await fetch(SB_URL+'/auth/v1/verify',{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({type:'email',email:email,token:code})});
+let email=prompt('Enter your email');if(!email)return; let r=await fetch(SB_URL+'/auth/v1/otp',{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,create_user:true})});
+if(!r.ok){alert('Could not send OTP: '+await r.text());return}let code=prompt('Enter the code from email');if(!code)return; let r2=await fetch(SB_URL+'/auth/v1/verify',{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({type:'email',email:email,token:code})});
  let d=await r2.json();
- if(!r2.ok){alert('Code ভুল: '+(d.msg||d.message||''));return}
+ if(!r2.ok){alert('Code wrong: '+(d.msg||d.message||''));return}
  localStorage.setItem('sb_session',JSON.stringify(d));
- alert('Login হয়ে গেছে ✅');location.reload();
+ alert('Login successful ✅');location.reload();
 }
 render();
 })();
