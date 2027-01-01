@@ -206,6 +206,7 @@ document.body.appendChild(_btn);document.body.appendChild(_menu);
 let _pc=document.querySelector('input[placeholder*="Search product"]');let _pp=_panelOf('Profit by Product');if(_pc&&_pp&&_pc.parentElement.tagName!='BODY')_pp.prepend(_pc.parentElement);
 let _mh=[...document.querySelectorAll('h1,h2,h3,div')].find(e=>e.children.length==0&&e.textContent.includes('Monthly Sales Report'));if(_mh){let _mp=_mh;while(_mp.parentElement&&_mp.parentElement.tagName!='BODY'&&_mp.parentElement.children.length<3)_mp=_mp.parentElement;_items.forEach(i=>{if(i[0].includes('Monthly'))i[1]=_mp});_mp.style.display='none';}
 let _panels=_items.map(i=>i[1]).filter(Boolean);let _stray=[...document.querySelectorAll('input,canvas')].filter(i=>!_panels.some(p=>p.contains(i)));_stray.forEach(i=>i.style.display='none');_menu.addEventListener('click',e=>{let s=e.target.textContent.toLowerCase().includes('profit by');_stray.forEach(i=>i.style.display=s?'':'none')});
+let _clean=()=>{document.querySelectorAll('div').forEach(d=>{if(d.dataset.eh){d.style.display='';delete d.dataset.eh}if(d.offsetHeight>15&&d.offsetHeight<250&&!d.innerText.trim()&&!d.querySelector('input,canvas,button,select,textarea')){d.dataset.eh=1;d.style.display='none'}});let _on=_items.some(i=>i[0]=='Profit by Product'&&i[1]&&i[1].style.display!='none');document.querySelectorAll('input').forEach(i=>{if((i.placeholder||'').includes('Search')||i.type=='date')i.style.display=_on?'':'none'})};_menu.addEventListener('click',()=>setTimeout(_clean,50));_clean();
 </script>
 </body>
 </html>
