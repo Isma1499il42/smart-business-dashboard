@@ -212,6 +212,8 @@ try{let _si=document.querySelector('input[placeholder*="Search product"]');_si.a
 <script>
 const SB_URL='https://irnmfhxmvgivccrhpxmf.supabase.co';
 const SB_KEY='sb_publishable_k85VzvMwliDn-saY7fSBBw_NwfnHo9O';
+function sbAuth(){try{return JSON.parse(localStorage.getItem('sb_session')||'{}').access_token||''}catch(e){return ''}}
+function sbUser(){try{return JSON.parse(localStorage.getItem('sb_session')||'{}').user.id||''}catch(e){return ''}}
 const SB_KEYS=['shopProducts','expenses','dues','hist','dailySales','dailyHistory','productStock','shopName'];
 const _set=localStorage.setItem.bind(localStorage);
 let _timer=null;
@@ -222,10 +224,10 @@ function sbPush(){
       let v=localStorage.getItem(k);
       if(v===null)return;
       let val;try{val=JSON.parse(v)}catch(e){val=v}
-      fetch(SB_URL+'/rest/v1/app_data?on_conflict=key',{
+      fetch(SB_URL+'/rest/v1/app_data?on_conflict=user_id,key',{
         method:'POST',
-        headers:{'apikey':SB_KEY,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},
-        body:JSON.stringify({key:k,value:val,updated_at:new Date().toISOString()})
+        headers:{'apikey':SB_KEY,'Authorization':'Bearer '+sbAuth(),'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},
+        body:JSON.stringify({user_id:sbUser(),key:k,value:val,updated_at:new Date().toISOString()})
       }).catch(()=>{});
     });
   },800);
@@ -235,7 +237,7 @@ localStorage.setItem=function(k,v){_set(k,v);if(SB_KEYS.includes(k))sbPush();};
   if(sessionStorage.getItem('sb_loaded'))return;
   try{
     let r=await fetch(SB_URL+'/rest/v1/app_data?select=key,value',{
-      headers:{'apikey':SB_KEY}
+      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+sbAuth()}
     });
     let rows=await r.json();
     sessionStorage.setItem('sb_loaded','1');
@@ -264,12 +266,15 @@ function render(){
  }
 }
 async function login(){
-let email=prompt('Enter your email');if(!email)return; let r=await fetch(SB_URL+'/auth/v1/otp',{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,create_user:true})});
-if(!r.ok){alert('Could not send OTP: '+await r.text());return}let code=prompt('Enter the code from email');if(!code)return; let r2=await fetch(SB_URL+'/auth/v1/verify',{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({type:'email',email:email,token:code})});
- let d=await r2.json();
- if(!r2.ok){alert('Code wrong: '+(d.msg||d.message||''));return}
- localStorage.setItem('sb_session',JSON.stringify(d));
- alert('Login successful ✅');location.reload();
+let email=prompt('Enter your email');if(!email)return;
+let pw=prompt('Enter password (at least 6 characters)');if(!pw)return;
+let isNew=confirm('New account? OK = Create new account, Cancel = Login');
+let url=SB_URL+(isNew?'/auth/v1/signup':'/auth/v1/token?grant_type=password');
+let r=await fetch(url,{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email.trim(),password:pw})});
+let d=await r.json();
+if(!r.ok||!d.access_token){alert('Failed: '+(d.msg||d.error_description||d.message||'Login failed'));return}
+localStorage.setItem('sb_session',JSON.stringify(d));
+alert('Login successful');location.reload();
 }
 render();
 })();
