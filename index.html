@@ -62,11 +62,11 @@ table{background:#ecfdf5;width:100%;background:#ecfdf5;border-radius:14px;overfl
 <div class="panel"><h3>Alerts</h3><div id="alerts"></div></div>
 
 <div class="panel">
-<h3>Profit Chart</h3><div id="chart"></div><h3>All Products</h3>
+<h3>All Products</h3>
 <button onclick="sortProfit()">Sort by Profit</button>
 <button onclick="downloadCSV()">Download CSV</button>
  <button onclick="saveDay()">Save Today's profit</button>
- <div class="panel"><h3>Daily History</h3><div id="history"><div></div>
+ <div class="panel"><h3>Daily History</h3><div id="history"></div></div>
 <table><thead><tr><th>Product</th><th>Buy</th><th>Sell</th><th>Sold</th><th>Stock</th><th>Profit</th><th>Expiry</th></tr></thead>
 <tbody id="rows"></tbody></table>
 </div>
@@ -112,7 +112,7 @@ document.querySelectorAll('#rows tr').forEach((r,i)=>{let td=document.createElem
 }
 function addProduct(){
 let p={name:document.getElementById('name').value,buy:+document.getElementById('buy').value,sell:+document.getElementById('sell').value,sold:+document.getElementById('sold').value,stock:+document.getElementById('stock').value,expiry:document.getElementById('expiry').value};
-if(!p.name){alert('Enter name and amount');return}
+if(!p.name||!p.buy||!p.sell){alert('Enter product name, buy price and sell price');return}
 products.push(p);render();
 }
 function sendWA(){window.open('https://wa.me/?text='+encodeURIComponent(summary),'_blank')}
@@ -148,7 +148,7 @@ dues.push({name:n,mobile:m,amount:a,date:new Date().toLocaleDateString()});
 document.getElementById('dName').value='';document.getElementById('dMobile').value='';document.getElementById('dAmount').value='';
 renderDue();
 }
-function waBill(i){var d=dues[i];var num=String(d.mobile).replace(/[^0-9]/g,'');if(num.length==9)num='971'+num;if(num.charAt(0)=='0')num='971'+num.slice(1);var L=String.fromCharCode(10);var msg='Assalamu Alaikum '+d.name+L+'Your Due Bill'+L+'Amount: '+d.amount+' AED'+L+'Date: '+d.date+L+'Please pay. Thank you.';window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank');} function paidDue(i){if(confirm('Amount Name Name?')){let h=JSON.parse(localStorage.getItem('hist')||'[]');h.push({...dues[i],paidDate:new Date().toLocaleDateString()});localStorage.setItem('hist',JSON.stringify(h));dues.splice(i,1);renderHist();renderDue()}}
+function waBill(i){var d=dues[i];var num=String(d.mobile).replace(/[^0-9]/g,'');if(num.length==9)num='971'+num;if(num.charAt(0)=='0')num='971'+num.slice(1);var L=String.fromCharCode(10);var msg='Assalamu Alaikum '+d.name+L+'Your Due Bill'+L+'Amount: '+d.amount+' AED'+L+'Date: '+d.date+L+'Please pay. Thank you.';window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank');} function paidDue(i){if( confirm('Mark as paid?')){let h=JSON.parse(localStorage.getItem('hist')||'[]');h.push({...dues[i],paidDate:new Date().toLocaleDateString()});localStorage.setItem('hist',JSON.stringify(h));dues.splice(i,1);renderHist();renderDue()}}
 renderDue();
 function backupData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(localStorage)],{type:'application/json'}));a.download='backup.json';a.click()}function backupData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(localStorage)],{type:'application/json'}));a.download='backup.json';a.click()}function renderHist(){let b=document.getElementById('histBox');if(!b){b=document.createElement('div');b.id='histBox';b.style.cssText='max-width:1000px;box-sizing:border-box;margin:20px auto;padding:20px;background:#16213e;border-radius:12px;color:white;font-family:Arial';b.style.cssText='max-width:1000px;box-sizing:border-box;margin:20px auto;padding:20px;background:#16213e;border-radius:12px;color:white;font-family:Arial';b.style.cssText='max-width:1000px;box-sizing:border-box;margin:20px auto;padding:20px;background:#16213e;border-radius:12px;color:white;font-family:Arial';b.style.cssText='max-width:1000px;box-sizing:border-box;margin:20px auto;padding:20px;background:#16213e;border-radius:12px;color:white;font-family:Arial';document.body.appendChild(b);b.style.cssText='max-width:820px;margin:20px auto;background:white;padding:20px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.15)'}let h=JSON.parse(localStorage.getItem('hist')||'[]'),c={};h.forEach(x=>{let k=x.name+'|'+x.mobile;c[k]=c[k]||{name:x.name,mobile:x.mobile,paid:0,due:0};c[k].paid+=+x.amount});dues.forEach(x=>{let k=x.name+'|'+x.mobile;c[k]=c[k]||{name:x.name,mobile:x.mobile,paid:0,due:0};c[k].due+=+x.amount});b.innerHTML='<style>#histBox{width:100%!important;max-width:1000px!important;background:#16213e!important;color:white!important;width:1000px;max-width:95%;margin:20px auto;padding:20px;border-radius:12px;box-sizing:border-box;font-family:Arial}#histBox td{color:black!important}</style><h3>Customer History</h2><button onclick="backupData()" style="padding:10px 18px;border:0;border-radius:8px;background:#16a34a;color:white;font-weight:bold;cursor:pointer;margin-bottom:12px">⬇ Backup Data</button></h3><table style="width:100%;border-collapse:collapse"><tr><th>Name</th><th>Mobile</th><th>Total Taken</th><th>Paid</th><th>Remaining</th></tr>'+Object.values(c).map(x=>'<tr><td>'+x.name+'</td><td>'+x.mobile+'</td><td>'+(x.paid+x.due)+'</td><td>'+x.paid+'</td><td>'+x.due+'</td></tr>').join('')+'</table>'}renderHist();</script>
 <script>
@@ -174,7 +174,7 @@ let _as=addSale;addSale=function(){let b=sales.length;_as();if(sales.length>b){l
 renderStock();
 let _ds=delSale;delSale=function(i){let s=sales[i],b=sales.length;_ds(i);if(s&&sales.length<b){let f=stock.find(function(p){return p.name.toLowerCase()==s.name.toLowerCase()});if(f){f.qty+=+s.qty;renderStock()}}};
 psec.style.display='none';
-addSale=function(){let d=document.getElementById('sDate').value,n=document.getElementById('sName').value.trim(),q=+document.getElementById('sQty').value;if(!d||!n||!q){alert('Fill date, product and quantity');return}let p=products.find(function(x){return x.name.toLowerCase()==n.toLowerCase()});if(!p){alert('This product is not in the product list above. Add it first.');return}if(q>p.stock){alert('Not enough stock. Only '+p.stock+' left.');return}sales.push({date:d,name:p.name,qty:q,amount:p.sell*q,linked:1});p.stock-=q;p.sold+=q;document.getElementById('sName').value='';document.getElementById('sQty').value='';document.getElementById('sAmount').value='';render();renderSale()};
+addSale=function(){let d=document.getElementById('sDate').value,n=document.getElementById('sName').value.trim(),q=+document.getElementById('sQty').value;if(!d||!n||!q){alert('Fill date, product and quantity');return}let p=products.find(function(x){return x.name.toLowerCase()==n.toLowerCase()});if(!p){alert('This product is not in the product list above. Add it first.');return}if(q>p.stock){alert('Not enough stock. Only '+p.stock+' left.');return}sales.push({date:d,name:p.name,qty:q,amount:p.sell*q,linked:1});p.stock-=q;p.sold+=q;document.getElementById('sName').value='';document.getElementById('sQty').value='';render();renderSale()};
 delSale=function(i){let s=sales[i];if(s&&s.linked){let p=products.find(function(x){return x.name.toLowerCase()==s.name.toLowerCase()});if(p){p.stock+=+s.qty;p.sold-=+s.qty;render()}}sales.splice(i,1);renderSale()};
 let _charts=document.querySelectorAll('[id="chart"]');if(_charts.length>1){_charts[1].style.display='none';_charts[1].previousElementSibling.style.display='none'}
 let _s=document.createElement('style');_s.textContent='td{color:#111 !important}';document.head.appendChild(_s)
@@ -213,7 +213,7 @@ try{let _si=document.querySelector('input[placeholder*="Search product"]');_si.a
 const SB_URL='https://irnmfhxmvgivccrhpxmf.supabase.co';
 const SB_KEY='sb_publishable_k85VzvMwliDn-saY7fSBBw_NwfnHo9O';
 function sbAuth(){try{return JSON.parse(localStorage.getItem('sb_session')||'{}').access_token||''}catch(e){return ''}}
-function sbUser(){try{return JSON.parse(localStorage.getItem('sb_session')||'{}').user.id||''}catch(e){return ''}}
+function sbUser(){try{return JSON.parse(localStorage.getItem('sb_session')||'{}').user.id||''}catch(e){return ''}} async function sbRefresh(){try{let s=JSON.parse(localStorage.getItem('sb_session')||'{}');if(!s.refresh_token||!s.expires_at||s.expires_at*1000>Date.now()+60000)return;let r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});let d=await r.json();if(r.ok&&d.access_token)localStorage.setItem('sb_session',JSON.stringify(d))}catch(e){}}
 const SB_KEYS=['shopProducts','expenses','dues','hist','dailySales','dailyHistory','productStock','shopName'];
 const _set=localStorage.setItem.bind(localStorage);
 let _timer=null;
@@ -270,7 +270,7 @@ let isNew=confirm('New account? OK = Create new account, Cancel = Login');
 let url=SB_URL+(isNew?'/auth/v1/signup':'/auth/v1/token?grant_type=password');
 let r=await fetch(url,{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email.trim(),password:pw})});
 let d=await r.json();
-if(!r.ok||!d.access_token){alert('Failed: '+(d.msg||d.error_description||d.message||'Login failed'));return}
+if(r.ok&&isNew&&!d.access_token){alert('Account created. Now login with same email and password.');return} if(!r.ok||!d.access_token){alert('Failed: '+(d.msg||d.error_description||d.message||'Login failed'));return}
 localStorage.setItem('sb_session',JSON.stringify(d));
 alert('Login successful');location.reload();
 }
