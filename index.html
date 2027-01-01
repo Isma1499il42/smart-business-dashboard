@@ -202,7 +202,7 @@ let _addItem=(name,fn)=>{let d=document.createElement('div');d.textContent=name;
 _addItem('🏠 Home',()=>_show(null));
 _items.forEach(([name,el])=>_addItem(name,()=>_show(el)));
 _btn.onclick=()=>_menu.style.display=_menu.style.display=='none'?'block':'none';
-document.body.appendChild(_btn);document.body.appendChild(_menu);
+document.body.appendChild(_btn);document.body.appendChild(_menu);_menu.id='dotMenu';
 try{let _pc=document.querySelector('input[placeholder*="Search product"]');let _pp=_panelOf('Profit by Product');if(_pc&&_pp&&_pc.parentElement.tagName!='BODY')_pp.prepend(_pc.parentElement);}catch(e){}
 let _mh=[...document.querySelectorAll('h1,h2,h3,div')].find(e=>e.children.length==0&&e.textContent.includes('Monthly Sales Report'));if(_mh){let _mp=_mh;while(_mp.parentElement&&_mp.parentElement.tagName!='BODY'&&_mp.parentElement.children.length<3)_mp=_mp.parentElement;_items.forEach(i=>{if(i[0].includes('Monthly'))i[1]=_mp});_mp.style.display='none';}
 let _panels=_items.map(i=>i[1]).filter(Boolean);let _stray=[...document.querySelectorAll('input,canvas')].filter(i=>!_panels.some(p=>p.contains(i)));_stray.forEach(i=>i.style.display='none');_menu.addEventListener('click',e=>{let s=e.target.textContent.toLowerCase().includes('profit by');_stray.forEach(i=>i.style.display=s?'':'none')});
@@ -251,8 +251,8 @@ localStorage.setItem=function(k,v){_set(k,v);if(SB_KEYS.includes(k))sbPush();};
 (function(){
 let S=null;try{S=JSON.parse(localStorage.getItem('sb_session'))}catch(e){}
 let bar=document.createElement('div');
-bar.style.cssText='position:fixed;left:10px;bottom:10px;z-index:99999;background:#fff;border:1px solid #ccc;border-radius:10px;padding:8px;font-family:sans-serif;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.2)';
-document.body.appendChild(bar);
+bar.style.cssText='margin-top:6px;background:#fff;border:1px solid #ccc;border-radius:10px;padding:8px;font-family:sans-serif;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.2)';
+document.getElementById('dotMenu').appendChild(bar);
 function render(){
  if(S&&S.user){
   bar.innerHTML='<b>'+S.user.email+'</b> <button id="setBtn">⚙ Setting</button> <button id="outBtn">Logout</button>';
