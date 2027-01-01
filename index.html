@@ -236,7 +236,7 @@ localStorage.setItem=function(k,v){_set(k,v);if(SB_KEYS.includes(k))sbPush();};
 (async function(){
   if(sessionStorage.getItem('sb_loaded'))return;
   try{
-    let r=await fetch(SB_URL+'/rest/v1/app_data?select=key,value',{
+    let r=await fetch(SB_URL+'/rest/v1/app_data?select=key,value&user_id=eq.'+sbUser(),{
       headers:{'apikey':SB_KEY,'Authorization':'Bearer '+sbAuth()}
     });
     let rows=await r.json();
@@ -244,9 +244,8 @@ localStorage.setItem=function(k,v){_set(k,v);if(SB_KEYS.includes(k))sbPush();};
     if(Array.isArray(rows)&&rows.length){
       rows.forEach(row=>_set(row.key,typeof row.value==='string'?row.value:JSON.stringify(row.value)));
       location.reload();
-    }else{
-      sbPush();
-    }
+}else if(Array.isArray(rows)){      
+SB_KEYS.forEach(k=>localStorage.removeItem(k));location.reload();
   }catch(e){}
 })();
 </script><script>
@@ -258,8 +257,7 @@ document.getElementById('dotMenu').appendChild(bar);
 function render(){
  if(S&&S.user){
   bar.innerHTML='<b>'+S.user.email+'</b> <button id="setBtn">⚙ Setting</button> <button id="outBtn">Logout</button>';
-  document.getElementById('outBtn').onclick=function(){localStorage.removeItem('sb_session');location.reload()};
-  document.getElementById('setBtn').onclick=function(){let n=prompt('Shop name',localStorage.getItem('shopName')||'');if(n){localStorage.setItem('shopName',n);location.reload()}};
+document.getElementById('outBtn').onclick=function(){localStorage.removeItem('sb_session');sessionStorage.removeItem('sb_loaded');SB_KEYS.forEach(k=>localStorage.removeItem(k));location.reload();};  document.getElementById('setBtn').onclick=function(){let n=prompt('Shop name',localStorage.getItem('shopName')||'');if(n){localStorage.setItem('shopName',n);location.reload()}};
  }else{
   bar.innerHTML='<button id="loginBtn">Login</button>';
   document.getElementById('loginBtn').onclick=login;
