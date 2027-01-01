@@ -209,6 +209,45 @@ let _panels=_items.map(i=>i[1]).filter(Boolean);let _stray=[...document.querySel
 let _clean=()=>{document.querySelectorAll('div').forEach(d=>{if(d.dataset.eh){d.style.display='';delete d.dataset.eh}if(d.offsetHeight>15&&d.offsetHeight<250&&!d.innerText.trim()&&!d.querySelector('input,canvas,button,select,textarea')){d.dataset.eh=1;d.style.display='none'}});let _on=(window._sel||'').includes('Profit by Product');document.querySelectorAll('input').forEach(i=>{if((i.placeholder||'').includes('Search')||i.type=='date')i.style.display=_on?'':'none'})};_menu.addEventListener('click',e=>{window._sel=e.target.textContent;setTimeout(_clean,50)});_clean();
 try{let _si=document.querySelector('input[placeholder*="Search product"]');_si.addEventListener('input',e=>{let q=e.target.value.toLowerCase();let pp=_panelOf('Profit by Product');if(!pp)return;[...pp.querySelectorAll('div')].forEach(d=>{if(d.textContent.includes('AED')&&d.offsetHeight<80&&![...d.querySelectorAll('div')].some(c=>c.textContent.includes('AED'))){let n=d.previousElementSibling;let show=!n||n.textContent.toLowerCase().includes(q);d.style.display=show?'':'none';if(n)n.style.display=show?'':'none'}})})}catch(e){}
 </script>
+<script>
+const SB_URL='https://irnmfhxmvgivccrhpxmf.supabase.co';
+const SB_KEY='sb_publishable_k85VzvMwliDn-saY7fSBBw_NwfnHo9O';
+const SB_KEYS=['shopProducts','expenses','dues','hist','dailySales','dailyHistory','productStock','shopName'];
+const _set=localStorage.setItem.bind(localStorage);
+let _timer=null;
+function sbPush(){
+  clearTimeout(_timer);
+  _timer=setTimeout(()=>{
+    SB_KEYS.forEach(k=>{
+      let v=localStorage.getItem(k);
+      if(v===null)return;
+      let val;try{val=JSON.parse(v)}catch(e){val=v}
+      fetch(SB_URL+'/rest/v1/app_data?on_conflict=key',{
+        method:'POST',
+        headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},
+        body:JSON.stringify({key:k,value:val,updated_at:new Date().toISOString()})
+      }).catch(()=>{});
+    });
+  },800);
+}
+localStorage.setItem=function(k,v){_set(k,v);if(SB_KEYS.includes(k))sbPush();};
+(async function(){
+  if(sessionStorage.getItem('sb_loaded'))return;
+  try{
+    let r=await fetch(SB_URL+'/rest/v1/app_data?select=key,value',{
+      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}
+    });
+    let rows=await r.json();
+    sessionStorage.setItem('sb_loaded','1');
+    if(Array.isArray(rows)&&rows.length){
+      rows.forEach(row=>_set(row.key,typeof row.value==='string'?row.value:JSON.stringify(row.value)));
+      location.reload();
+    }else{
+      sbPush();
+    }
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
 
