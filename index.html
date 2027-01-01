@@ -94,7 +94,7 @@ document.getElementById('profit').textContent=profit.toFixed(2)+' AED';
 document.getElementById('best').textContent=best.name;
 document.getElementById('low').textContent=low;
 let max=Math.max(...products.map(p=>(p.sell-p.buy)*p.sold));
-document.getElementById('chart').innerHTML=products.map(p=>{
+document.getElementById('chart').innerHTML=products.slice().sort((a,b)=>(b.sell-b.buy)*b.sold-(a.sell-a.buy)*a.sold).map(p=>{
 let pr=(p.sell-p.buy)*p.sold;
 return '<div>'+p.name+'</div><div class="bar" style="width:'+Math.max(12,pr/max*100)+'%">'+pr.toFixed(0)+' AED</div>'}).join('');
 let today=new Date(),alerts='';
