@@ -75,19 +75,11 @@ table{background:#ecfdf5;width:100%;background:#ecfdf5;border-radius:14px;overfl
 <p style="text-align:center;color:#64748b">Made by MD Ismail Hossain, Al Ain, UAE</p>
 </div>
 <script>
-let products=JSON.parse(localStorage.getItem('shopProducts')||'null')||[
-{name:'Rice 5kg',buy:18,sell:25,sold:120,stock:35,expiry:'2027-06-01'},
-{name:'Cooking Oil 1.5L',buy:12,sell:17,sold:95,stock:8,expiry:'2027-02-15'},
-{name:'Milk 1L',buy:4,sell:6,sold:210,stock:22,expiry:'2027-01-05'},
-{name:'Eggs 30pcs',buy:14,sell:19,sold:80,stock:5,expiry:'2027-01-03'},
-{name:'Sugar 1kg',buy:3,sell:5,sold:60,stock:90,expiry:'2027-12-01'},
-{name:'Tea 500g',buy:15,sell:22,sold:12,stock:75,expiry:'2027-09-01'}
-];
-let saved=localStorage.getItem('shopProducts');if(saved)products=JSON.parse(saved);
+let products=JSON.parse(localStorage.getItem('shopProductsV2')||'[]');
 let summary='';
 function render(){
-localStorage.setItem('shopProducts',JSON.stringify(products));
-let sales=0,profit=0,low=0,best=products[0];
+localStorage.setItem('shopProductsV2',JSON.stringify(products));
+let sales=0,profit=0,low=0,best=products[0]||{name:'-',sold:0};
 products.forEach(p=>{sales+=p.sell*p.sold;profit+=(p.sell-p.buy)*p.sold;if(p.stock<=10)low++;if(p.sold>best.sold)best=p});
 document.getElementById('sales').textContent=sales.toFixed(2)+' AED';
 document.getElementById('profit').textContent=profit.toFixed(2)+' AED';
@@ -214,7 +206,7 @@ const SB_URL='https://irnmfhxmvgivccrhpxmf.supabase.co'
 const SB_KEY='sb_publishable_k85VzvMwliDn-saY7fSBBw_NwfnHo9O'; 
 function sbAuth(){try{return JSON.parse(localStorage.getItem('sb_session')||'{}').access_token||''}catch(e){return ''}}
 function sbUser(){try{return JSON.parse(localStorage.getItem('sb_session')||'{}').user.id||''}catch(e){return ''}} async function sbRefresh(){try{let s=JSON.parse(localStorage.getItem('sb_session')||'{}');if(!s.refresh_token||!s.expires_at||s.expires_at*1000>Date.now()+60000)return;let r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});let d=await r.json();if(r.ok&&d.access_token)localStorage.setItem('sb_session',JSON.stringify(d))}catch(e){}}
-const SB_KEYS=['shopProducts','expenses','dues','hist','dailySales','dailyHistory','productStock','shopName'];
+const SB_KEYS=['shopProductsV2','expenses','dues','hist','dailySales','dailyHistory','productStock','shopName'];
 const _set=localStorage.setItem.bind(localStorage);
 let _timer=null;
 function sbPush(){
