@@ -210,7 +210,7 @@ let _clean=()=>{document.querySelectorAll('div').forEach(d=>{if(d.dataset.eh){d.
 try{let _si=document.querySelector('input[placeholder*="Search product"]');_si.addEventListener('input',e=>{let q=e.target.value.toLowerCase();let pp=_panelOf('Profit by Product');if(!pp)return;[...pp.querySelectorAll('div')].forEach(d=>{if(d.textContent.includes('AED')&&d.offsetHeight<80&&![...d.querySelectorAll('div')].some(c=>c.textContent.includes('AED'))){let n=d.previousElementSibling;let show=!n||n.textContent.toLowerCase().includes(q);d.style.display=show?'':'none';if(n)n.style.display=show?'':'none'}})})}catch(e){}
 </script>
 <script>
-const SB_URL='https://irnmfhxmvgivccrhpxmf.supabase.co';
+const SB_URL='https://irnmfhxmvgivccrhpxmf.supabase.co'
 const SB_KEY='sb_publishable_k85VzvMwliDn-saY7fSBBw_NwfnHo9O'; 
 function sbAuth(){try{return JSON.parse(localStorage.getItem('sb_session')||'{}').access_token||''}catch(e){return ''}}
 function sbUser(){try{return JSON.parse(localStorage.getItem('sb_session')||'{}').user.id||''}catch(e){return ''}} async function sbRefresh(){try{let s=JSON.parse(localStorage.getItem('sb_session')||'{}');if(!s.refresh_token||!s.expires_at||s.expires_at*1000>Date.now()+60000)return;let r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});let d=await r.json();if(r.ok&&d.access_token)localStorage.setItem('sb_session',JSON.stringify(d))}catch(e){}}
